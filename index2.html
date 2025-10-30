@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Information Form</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Employee Information Form</h2>
+  <hr>
+
+  <form id="employeeForm">
+    <div>
+      <label>ID</label>
+      <input type="text" id="empID" placeholder="Enter ID" required>
+    </div>
+    <div>
+      <label>Name</label>
+      <input type="text" id="empName" placeholder="Enter name" required>
+    </div>
+    <div>
+      <label>Gender</label>
+      <select id="empGender" required>
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label>Department</label>
+      <input type="text" id="empDept" placeholder="Enter department" required>
+    </div>
+    <div>
+      <label>Salary ($)</label>
+      <input type="number" id="empSalary" step="0.01" placeholder="0.00">
+    </div>
+    <div>
+      <label>Hours</label>
+      <input type="number" id="empHours" step="0.01" placeholder="0.00">
+    </div>
+    <div>
+      <label>Rate ($/hr)</label>
+      <input type="number" id="empRate" step="0.01" placeholder="0.00">
+    </div>
+    <button type="submit" class="btn">Add Employee</button>
+  </form>
+</div>
+
+<div class="table-container">
+  <h2>Employee List</h2>
+  <hr>
+
+  <table id="employeeTable"  border="2" cellspacing="0" cellpadding="8">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Hours</th>
+        <th>Rate</th>
+        <th>Total</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <tr>
+        <td colspan="9" class="empty-message">
+          No employee data yet.<br>Add your first employee using the form above.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  $(document).ready(() => {
+    const emps = [];
+
+    $("#employeeForm").on("submit", (e) => {
+      e.preventDefault();
+
+      const emp = {
+        id: $("#empID").val(),
+        name: $("#empName").val(),
+        gender: $("#empGender").val(),
+        dept: $("#empDept").val(),
+        salary: parseFloat($("#empSalary").val()) || 0,
+        hours: parseFloat($("#empHours").val()) || 0,
+        rate: parseFloat($("#empRate").val()) || 0,
+      };
+
+      emp.total = emp.salary + emp.hours * emp.rate;
+      emps.push(emp);
+
+      // Build table rows
+      let rows = "";
+      $.each(emps, function (index, emp) {
+        rows += `
+          <tr>
+            <td>${emp.id}</td>
+            <td>${emp.name}</td>
+            <td>${emp.gender}</td>
+            <td>${emp.dept}</td>
+            <td>${emp.salary.toFixed(2)}</td>
+            <td>${emp.hours.toFixed(2)}</td>
+            <td>${emp.rate.toFixed(2)}</td>
+            <td>${emp.total.toFixed(2)}</td>
+            <td>
+              <button class="delete-btn" data-index="${index}"
+                style="padding:5px 10px;background:red;color:white;border:none;border-radius:6px;cursor:pointer;">
+                Delete
+              </button>
+            </td>
+          </tr>`;
+      });
+
+      $("#tableBody").html(rows);
+
+      // Clear inputs
+      $("#employeeForm")[0].reset();
+    });
+
+    // Delete button handler
+    $(document).on("click", ".delete-btn", function () {
+      const index = $(this).data("index");
+      emps.splice(index, 1);
+      $(this).closest("tr").remove();
+
+      if (emps.length === 0) {
+        $("#tableBody").html(`
+          <tr>
+            <td colspan="9" class="empty-message">
+              No employee data yet.<br>Add your first employee using the form above.
+            </td>
+          </tr>
+        `);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

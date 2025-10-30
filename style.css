@@ -1,0 +1,125 @@
+* {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #e0e7ff;
+        margin: 0;
+        padding: 40px;
+    }
+
+    .form-container, .table-container {
+        background-color: #aab3d4;
+        padding: 25px 30px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #1e1e75;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    hr {
+        border: none;
+        border-top: 2px solid #414190;
+        margin-bottom: 20px;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        align-items: end;
+    }
+
+    label {
+        font-weight: 600;
+        color: #2f2f5c;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #8b8bc2;
+        border-radius: 6px;
+        font-size: 15px;
+        background-color: #f7f7ff;
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: #5b5be6;
+        box-shadow: 0 0 4px #5b5be6;
+    }
+
+    .btn {
+        grid-column: 1 / -1;
+        background-color: #5b5be6;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .btn:hover {
+        background-color: #4545c2;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    th, td {
+        padding: 12px;
+    }
+
+    th {
+        background-color: #9199c9;
+        color: #1e1e75;
+        font-weight: 700;
+        border-bottom: 2px solid #6e76b3;
+    }
+
+    td {
+        background-color: #bcc4eb;
+        border-bottom: 1px solid #9ba3cc;
+    }
+
+    .empty-message {
+        text-align: center;
+        color: #45457c;
+        padding: 30px 0;
+    }
+
+    .empty-message i {
+        font-size: 40px;
+        display: block;
+        margin-bottom: 10px;
+        opacity: 0.6;
+    }
+
+    .delete-btn {
+        background-color: #e63946;
+        color: white;
+        padding: 6px 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .delete-btn:hover {
+        background-color: #c71c2a;
+    }
